@@ -75,6 +75,7 @@ Features
    :maxdepth: 2
    :caption: Project
 
+   design
    security
    contributing
 
