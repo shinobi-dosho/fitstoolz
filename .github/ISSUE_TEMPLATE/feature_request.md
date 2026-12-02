@@ -7,7 +7,8 @@ assignees: ""
 ---
 
 <!--
-For context on the project's design and conventions, AGENTS.md is a helpful
+For context on the project's design and conventions, the design notes
+(https://fitstoolz.readthedocs.io/en/latest/design.html) are a helpful
 read -- particularly if your proposal touches axis ordering or adds a new app.
 We aim to make the obvious thing work with as little machinery as possible, so
 proposals that solve real problems without adding a layer are easiest to adopt.

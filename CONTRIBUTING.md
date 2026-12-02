@@ -18,9 +18,10 @@ remember whether FITS or numpy ordering applies at a given moment. We favour
 small, focused changes, and prefer solving a problem in plain Python over adding
 a layer of machinery.
 
-For background on how the project is put together — the reader/apps split, why
-each app is a `@shinobi.pystep`, and the conventions a new app should follow —
-see **[`AGENTS.md`](https://github.com/shinobi-dosho/fitstoolz/blob/main/AGENTS.md)**.
+For how the project is put together — axis ordering, the two unit systems, the
+reader/apps split, and the conventions a new app should follow — see the
+**[design notes](https://fitstoolz.readthedocs.io/en/latest/design.html)**
+(`docs/design.rst`).
 If you're considering a larger change, opening an issue to discuss it first is a
 great way to align before writing code.
 
@@ -190,9 +191,22 @@ in `pyproject.toml` (Read the Docs installs from the former).
 Write clear, descriptive commit messages explaining *why* a change is made. No
 formal convention (Conventional Commits, sign-off/DCO, or CLA) is required.
 
-Provenance for an assistant-assisted commit goes in a commit trailer and never
-in the PR description — see
-[*Attribution: commit trailers yes, PR trailers no*](https://github.com/shinobi-dosho/fitstoolz/blob/main/AGENTS.md#attribution-commit-trailers-yes-pr-trailers-no).
+A commit made with an assistant's help carries one trailer, last in the message
+and after any `Co-authored-by:` trailers for real people:
+
+```
+Assisted-by: <LLM> <MODEL>
+```
+
+Do not include an address. Replace any assistant-generated `Co-authored-by:`
+trailer with `Assisted-by:`; an address would make GitHub render the assistant
+as a co-author. The trailer records assistance while ownership stays with the
+person who commits the change. This follows the
+[organisation-wide attribution rule](https://github.com/shinobi-dosho/.github/blob/main/AGENTS.md#attribution-commit-trailers-yes-pr-trailers-no).
+
+**Pull request descriptions carry no trailer at all** — no `Assisted-by:`,
+`Co-authored-by:`, "Generated with", or tool badge. A PR body tells a reviewer
+what changed, why, and what to check; assistance is recorded on the commits.
 
 ## Versioning and releases
 
