@@ -66,7 +66,8 @@ This is a much smaller surface than the framework fitstoolz's CLI is built on,
 and the distinction is worth stating plainly, because the two are easy to
 conflate:
 
-**fitstoolz's apps are `@shinobi.pystep`s — ordinary typed Python functions.**
+**fitstoolz's apps are ordinary typed Python functions.** With
+`fitstoolz[ninja]` installed, each is also exposed as a `@shinobi.pystep`.
 They carry no `command:` string, no `flavour:`, and no cab YAML, so
 [stimela-ninja's cab-definition concerns][ninja-sec] (never `eval()` a cab's
 `command`, never resolve `dynamic_schema`, never import a cab package) have no
