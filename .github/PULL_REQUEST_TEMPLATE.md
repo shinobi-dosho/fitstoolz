@@ -24,6 +24,6 @@
 - [ ] Added/updated tests for the change
 - [ ] If dependencies changed: re-ran `uv lock` and committed `uv.lock` alongside
       `pyproject.toml`
-- [ ] I read [`AGENTS.md`](../AGENTS.md) and this change is consistent with its
-      design conventions — in particular, FITS files are opened with
-      `fitstoolz.utils.open_fits` and axes are addressed by name
+- [ ] I read the [design notes](https://fitstoolz.readthedocs.io/en/latest/design.html)
+      and this change is consistent with them — in particular, FITS files are
+      opened with `fitstoolz.utils.open_fits` and axes are addressed by name

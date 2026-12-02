@@ -97,10 +97,11 @@ Contributing
 ------------
 
 Bug reports, fixes, tests and documentation are all welcome. See
-`CONTRIBUTING.md <CONTRIBUTING.md>`_ for the development setup, and
-`AGENTS.md <AGENTS.md>`_ for the design conventions — particularly if your
-change touches axis ordering or adds a new app. By participating you agree to
-the `Code of Conduct <CODE_OF_CONDUCT.md>`_.
+`CONTRIBUTING.md <CONTRIBUTING.md>`_ for the development setup, and the
+`design notes <https://fitstoolz.readthedocs.io/en/latest/design.html>`_ for the
+design conventions — particularly if your change touches axis ordering or adds
+a new app. By participating you agree to the
+`Code of Conduct <CODE_OF_CONDUCT.md>`_.
 
 Security
 --------
