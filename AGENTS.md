@@ -10,8 +10,11 @@ Read first:
   Read it before adding an app or touching `FitsData`.
 - [`SECURITY.md`](SECURITY.md): the `open_fits`, `applist` and output-path
   boundaries.
-- [Organisation conventions](https://github.com/shinobi-dosho/.github/blob/main/AGENTS.md).
-  This file wins where they disagree.
+
+Read the [organisation-wide agent conventions](https://github.com/shinobi-dosho/.github/blob/main/AGENTS.md)
+before starting work. It covers worktree isolation, cross-repository references,
+context management, verification and attribution. Explicit repository-specific
+rules here take precedence.
 
 ## Core rule: axes have names, and the names are the API
 
@@ -49,28 +52,8 @@ typed function's pydantic `Field`s are the only one); eager `.compute()` in
 `FitsData`; a parallel FITS reader (`header` is the one app that touches
 `astropy.io.fits` structures directly).
 
-## Repo layout
+## Finding code and tests
 
-```
-src/fitstoolz/
-  reader.py        # FitsData, lazy_data/read_block, to_unit
-  utils.py         # open_fits, contiguous_chunks, get_beam_table
-  apps/
-    main.py        # applist and the lazy `cli` group
-    lazy_group.py  # LazyClickGroup
-    _cli.py        # inputs_from_signature, make_command, optional_step
-    _outputs.py    # outfits_name, FitsOutputs
-    <app>.py       # one per subcommand in applist
-tests/             # _helpers.py holds the fixtures (InitTest); test_ninja.py
-                   # skips without the ninja extra
-docs/              # Sphinx; cli.rst is generated from the click group
-```
-
-## Conventions
-
-- **Attribution.** Commits end with `Assisted-by: <LLM> <MODEL>` (e.g.
-  `Assisted-by: Claude Opus 5`), replacing any default `Co-authored-by:`
-  trailer for the assistant; no address. PR descriptions carry no trailer,
-  badge or "Generated with" line.
-- **Review against the tree.** Verify a claim that something "doesn't exist"
-  or "is unused" against the repo, not just the diff.
+Use `src/fitstoolz/apps/main.py` to find CLI implementations. Fixtures live in
+`tests/_helpers.py` (`InitTest`); `tests/test_ninja.py` skips without the Ninja extra.
+The Sphinx CLI reference is generated from the Click group.
